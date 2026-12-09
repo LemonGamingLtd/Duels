@@ -150,7 +150,8 @@ public class DuelsPlugin extends JavaPlugin implements Duels, LogSource {
         logManager.debug("onEnable start -> " + System.currentTimeMillis() + "\n");
 
         try {
-            Class.forName("org.spigotmc.SpigotConfig");
+            // SpigotConfig is gone on Paper 26.4+, so check the Spigot API Duels actually uses
+            Class.forName("org.bukkit.entity.Player$Spigot");
         } catch (ClassNotFoundException ex) {
             Log.error("================= *** DUELS LOAD FAILURE *** =================");
             Log.error("Duels requires a spigot server to run, but this server was not running on spigot!");
